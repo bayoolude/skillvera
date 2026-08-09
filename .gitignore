@@ -5,3 +5,4 @@ dist
 .env
 .env.local
 AGENTS.md
+DEPLOYMENT_NOTES.md
