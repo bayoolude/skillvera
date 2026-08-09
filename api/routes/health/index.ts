@@ -1,1 +1,1 @@
-export { healthRoutes } from "./health.routes";
+export { healthRoutes } from "./health.routes.js";

@@ -1,1 +1,1 @@
-export { helloRoutes } from "./hello.routes";
+export { helloRoutes } from "./hello.routes.js";

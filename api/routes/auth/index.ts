@@ -1,2 +1,2 @@
-export { auth } from "./auth.config";
-export { authRoutes, registerBetterAuthRoutes } from "./auth.routes";
+export { auth } from "./auth.config.js";
+export { authRoutes, registerBetterAuthRoutes } from "./auth.routes.js";

@@ -2,13 +2,13 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import { pathToFileURL } from "node:url";
-import { getTrustedOrigins } from "./config/origins";
-import { connectDB } from "./database/connection";
+import { getTrustedOrigins } from "./config/origins.js";
+import { connectDB } from "./database/connection.js";
 import {
   apiRoutes,
   healthRoutes,
   registerBetterAuthRoutes,
-} from "./routes";
+} from "./routes/index.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3005);
