@@ -2,7 +2,8 @@
 
 Skillvera is a full-stack TypeScript application with a React frontend and an
 Express API. It currently supports email/password registration, sign-in,
-session handling, and sign-out through Better Auth with MongoDB persistence.
+email verification, session handling, and sign-out through Better Auth with
+MongoDB persistence and Resend delivery.
 
 ## Tooling
 
@@ -10,7 +11,7 @@ session handling, and sign-out through Better Auth with MongoDB persistence.
 | --- | --- |
 | Frontend | React 19, React Router 7, Vite 8, TypeScript 6 |
 | API | Express 5, Node.js, CORS, Helmet |
-| Authentication | Better Auth with the MongoDB adapter |
+| Authentication | Better Auth with the MongoDB adapter and Resend verification |
 | Database | MongoDB Node.js driver |
 | Validation and data | Zod |
 | UI | Lucide React icons, CSS |
@@ -22,6 +23,7 @@ session handling, and sign-out through Better Auth with MongoDB persistence.
 - Node.js `20.19+` or `22.12+`
 - npm
 - A local MongoDB instance or MongoDB Atlas connection string
+- A Resend API key and verified sending domain
 
 ## Local Setup
 
@@ -63,11 +65,31 @@ Express application as middleware, so the frontend and API share one origin.
 | `BETTER_AUTH_SECRET` | Yes | High-entropy secret with at least 32 characters. |
 | `BETTER_AUTH_URL` | Yes locally | Public application origin, such as `http://localhost:5173`. Set it to the stable production URL on Vercel. |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Recommended | Comma-separated origins allowed by Better Auth and CORS. |
+| `RESEND_API_KEY` | Yes | Resend API key used to deliver verification emails. A sending-only key is sufficient. |
+| `RESEND_FROM_EMAIL` | Yes | Sender in `Name <email@domain>` format using a Resend-verified domain. |
 | `VITE_API_BASE_PATH` | Yes | Frontend API prefix. Keep this as `/api` for the current same-origin setup. |
 | `CORS_ORIGIN` | No | Fallback trusted-origin list when `BETTER_AUTH_TRUSTED_ORIGINS` is absent. |
 
 See [.env.example](.env.example) for local defaults. Environment files and
 Vercel's local project metadata are ignored by Git.
+
+## Email Verification
+
+Create a sending-only API key in Resend, verify a domain you control, and use an
+address from that domain for `RESEND_FROM_EMAIL`. Resend does not require the
+individual sender address to be created after the domain is verified.
+
+The verification flow is:
+
+1. Sign-up creates the account and sends a one-hour verification link.
+2. The user lands on `/verify-email`, where they can request another link.
+3. Email/password sign-in is blocked until the address is verified.
+4. Opening the verification link confirms the address, creates the session, and
+   returns the user to the dashboard.
+
+Resend's `onboarding@resend.dev` sender is useful for initial testing, but it can
+only send to the email address associated with the Resend account. Use a
+verified custom domain before testing with other recipients.
 
 ## Commands
 
@@ -119,6 +141,7 @@ needs access to the original request body.
 | --- | --- |
 | `/sign-up` | Create an account with email and password. |
 | `/sign-in` | Sign in with email and password. |
+| `/verify-email` | Show verification status and resend the email. |
 | `/dashboard` | Display the current session and provide sign-out. |
 
 ### API
@@ -143,6 +166,8 @@ MONGODB_URI
 BETTER_AUTH_SECRET
 BETTER_AUTH_URL
 BETTER_AUTH_TRUSTED_ORIGINS
+RESEND_API_KEY
+RESEND_FROM_EMAIL
 VITE_API_BASE_PATH=/api
 ```
 

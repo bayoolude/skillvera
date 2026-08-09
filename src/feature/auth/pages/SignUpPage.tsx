@@ -5,6 +5,7 @@ import { AuthShell } from "../components/AuthShell";
 import { PasswordField } from "../components/PasswordField";
 import { SessionLoader } from "../components/SessionLoader";
 import { authClient } from "../lib/auth-client";
+import { getVerificationPageURL } from "../lib/verification";
 
 export function SignUpPage() {
   const navigate = useNavigate();
@@ -31,11 +32,12 @@ export function SignUpPage() {
     setIsSubmitting(true);
 
     try {
+      const verificationPageURL = getVerificationPageURL(email);
       const result = await authClient.signUp.email({
         name: name.trim(),
         email,
         password,
-        callbackURL: "/dashboard",
+        callbackURL: verificationPageURL,
       });
 
       if (result.error) {
@@ -43,7 +45,7 @@ export function SignUpPage() {
         return;
       }
 
-      navigate("/dashboard", { replace: true });
+      navigate(verificationPageURL, { replace: true });
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {

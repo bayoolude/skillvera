@@ -237,6 +237,61 @@ a:focus-visible {
   line-height: 1.45;
 }
 
+.form-notice {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid #a9cfba;
+  border-radius: 6px;
+  color: #245440;
+  background: #f0f8f3;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.verification-content {
+  width: 100%;
+}
+
+.verification-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border: 1px solid #b9d0c3;
+  border-radius: 8px;
+  color: #316b52;
+  background: #eef6f1;
+}
+
+.verification-heading p {
+  max-width: 390px;
+}
+
+.verification-address {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: #2d3835;
+  font-weight: 700;
+}
+
+.auth-action-link {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #4d5955;
+  font-size: 0.84rem;
+  font-weight: 680;
+}
+
+.auth-action-link:hover {
+  color: #17211f;
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

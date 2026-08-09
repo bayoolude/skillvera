@@ -3,6 +3,7 @@ import { SessionLoader } from "./feature/auth/components/SessionLoader";
 import { DashboardPage } from "./feature/auth/pages/DashboardPage";
 import { SignInPage } from "./feature/auth/pages/SignInPage";
 import { SignUpPage } from "./feature/auth/pages/SignUpPage";
+import { VerifyEmailPage } from "./feature/auth/pages/VerifyEmailPage";
 import { authClient } from "./feature/auth/lib/auth-client";
 
 function HomeRoute() {
@@ -18,6 +19,7 @@ export default function App() {
       <Route path="/" element={<HomeRoute />} />
       <Route path="/sign-in" element={<SignInPage />} />
       <Route path="/sign-up" element={<SignUpPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

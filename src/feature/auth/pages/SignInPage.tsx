@@ -5,6 +5,7 @@ import { AuthShell } from "../components/AuthShell";
 import { PasswordField } from "../components/PasswordField";
 import { SessionLoader } from "../components/SessionLoader";
 import { authClient } from "../lib/auth-client";
+import { getVerificationPageURL } from "../lib/verification";
 
 export function SignInPage() {
   const navigate = useNavigate();
@@ -24,14 +25,20 @@ export function SignInPage() {
     setIsSubmitting(true);
 
     try {
+      const verificationPageURL = getVerificationPageURL(email);
       const result = await authClient.signIn.email({
         email,
         password,
         rememberMe,
-        callbackURL: "/dashboard",
+        callbackURL: verificationPageURL,
       });
 
       if (result.error) {
+        if (result.error.code === "EMAIL_NOT_VERIFIED") {
+          navigate(verificationPageURL, { replace: true });
+          return;
+        }
+
         setError(result.error.message || "We could not sign you in.");
         return;
       }

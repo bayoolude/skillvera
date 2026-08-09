@@ -99,7 +99,9 @@ export function DashboardPage() {
               <dt>
                 <ShieldCheck size={17} /> Account status
               </dt>
-              <dd className="status-active">Active</dd>
+              <dd className="status-active">
+                {session.user.emailVerified ? "Verified" : "Verification required"}
+              </dd>
             </div>
           </dl>
         </section>
