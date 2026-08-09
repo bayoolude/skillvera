@@ -3,7 +3,6 @@ import helmet from "helmet";
 import cors from "cors";
 import { pathToFileURL } from "node:url";
 import { getTrustedOrigins } from "./config/origins.js";
-import { connectDB } from "./database/connection.js";
 import {
   apiRoutes,
   healthRoutes,
@@ -60,8 +59,6 @@ app.use(
     res.status(500).json({ error: "Internal server error" });
   },
 );
-
-connectDB().catch(console.error);
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   app.listen(port, () => {
