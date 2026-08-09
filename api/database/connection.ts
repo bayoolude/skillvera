@@ -14,9 +14,7 @@ export const mongoClient =
   mongoGlobal.skillveraMongoClient ?? new MongoClient(uri);
 export const mongoDatabase = mongoClient.db();
 
-if (process.env.NODE_ENV !== "production") {
-  mongoGlobal.skillveraMongoClient = mongoClient;
-}
+mongoGlobal.skillveraMongoClient = mongoClient;
 
 export async function connectDB() {
   mongoGlobal.skillveraMongoConnection ??= mongoClient.connect();
