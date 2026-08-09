@@ -1,0 +1,191 @@
+import {
+  ArrowRight,
+  CalendarCheck2,
+  CheckCircle2,
+  Code2,
+  MailCheck,
+  MessagesSquare,
+  Video,
+} from "lucide-react";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { CourseCard } from "../../courses/components/CourseCard";
+import { courses } from "../../courses/data/courses";
+import { PublicFooter } from "../components/PublicFooter";
+import { PublicHeader } from "../components/PublicHeader";
+
+const learningSteps = [
+  {
+    icon: CalendarCheck2,
+    number: "01",
+    title: "Meet your learning guide",
+    text: "Start with a private Zoom orientation so we understand your goals, experience, and weekly availability.",
+  },
+  {
+    icon: Video,
+    number: "02",
+    title: "Learn live with structure",
+    text: "Join focused tutor-led sessions, follow a clear weekly path, and ask questions while the work is happening.",
+  },
+  {
+    icon: Code2,
+    number: "03",
+    title: "Build something real",
+    text: "Use each lesson inside a practical project you can explain, improve, deploy, and eventually show to others.",
+  },
+];
+
+export function LandingPage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const targetId = location.hash.slice(1);
+    if (!targetId) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
+
+  return (
+    <div className="public-shell">
+      <PublicHeader />
+
+      <main>
+        <section className="landing-hero">
+          <img
+            className="landing-hero-image"
+            src="/images/marketing/student-learning.jpg"
+            alt="A Skillvera learner joining an online class"
+          />
+          <div className="landing-hero-shade" />
+
+          <div className="landing-hero-content">
+            <span className="landing-eyebrow">Live, guided tech education</span>
+            <h1>Skillvera live tech courses</h1>
+            <p>
+              Build practical software with a tutor in the room, a clear path
+              between sessions, and an orientation call shaped around where you
+              want to go.
+            </p>
+            <div className="landing-hero-actions">
+              <a className="landing-primary-action" href="#courses">
+                <span>Explore courses</span>
+                <ArrowRight size={18} />
+              </a>
+              <Link className="landing-secondary-action" to="/sign-up">
+                Create your account
+              </Link>
+            </div>
+          </div>
+
+          <div className="landing-hero-signals" aria-label="Program highlights">
+            <span>
+              <Video size={17} /> Live on Zoom
+            </span>
+            <span>
+              <MessagesSquare size={17} /> Tutor feedback
+            </span>
+            <span>
+              <CheckCircle2 size={17} /> Portfolio projects
+            </span>
+          </div>
+        </section>
+
+        <section className="courses-section" id="courses">
+          <div className="section-heading-row">
+            <div>
+              <span className="section-label">Current learning paths</span>
+              <h2>Choose the skill you want to build next.</h2>
+            </div>
+            <p>
+              Each path combines live classes, practical work, and direct
+              support. Start with the course that matches your current level.
+            </p>
+          </div>
+
+          <div className="course-grid">
+            {courses.map((course) => (
+              <CourseCard course={course} key={course.id} />
+            ))}
+          </div>
+        </section>
+
+        <section className="learning-process" id="how-it-works">
+          <div className="learning-process-inner">
+            <div className="process-heading">
+              <span className="section-label section-label-light">
+                A clearer way to begin
+              </span>
+              <h2>We start with your goal, not a generic dashboard.</h2>
+            </div>
+
+            <div className="process-steps">
+              {learningSteps.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <article className="process-step" key={step.number}>
+                    <div className="process-step-topline">
+                      <Icon size={22} />
+                      <span>{step.number}</span>
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="orientation-section" id="orientation">
+          <div className="orientation-image">
+            <img
+              src="/images/marketing/tutor-guidance.jpg"
+              alt="A tutor helping a learner plan their next steps"
+            />
+          </div>
+          <div className="orientation-copy">
+            <span className="section-label">Your first Skillvera session</span>
+            <h2>A private orientation before the coursework begins.</h2>
+            <p>
+              Once you verify your account, we email you an invitation to a
+              short Zoom call. We use it to understand your target, recommend a
+              starting point, and agree on a realistic learning rhythm.
+            </p>
+            <ul>
+              <li>
+                <CheckCircle2 size={18} /> A practical course recommendation
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> A clear first project and next step
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> Time to ask questions before committing
+              </li>
+            </ul>
+            <Link className="orientation-action" to="/sign-up">
+              <MailCheck size={18} />
+              <span>Register for an orientation</span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="landing-final-cta">
+          <div>
+            <span className="section-label">Start with a conversation</span>
+            <h2>Build a learning plan you can actually finish.</h2>
+          </div>
+          <Link to="/sign-up">
+            <span>Create your account</span>
+            <ArrowRight size={18} />
+          </Link>
+        </section>
+      </main>
+
+      <PublicFooter />
+    </div>
+  );
+}

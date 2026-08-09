@@ -3,7 +3,9 @@
 Skillvera is a full-stack TypeScript application with a React frontend and an
 Express API. It currently supports email/password registration, sign-in,
 email verification, session handling, and sign-out through Better Auth with
-MongoDB persistence and Resend delivery.
+MongoDB persistence and Resend delivery. The public experience includes a
+course catalog and details pages, while verified learners receive an
+orientation invitation before entering the focused dashboard.
 
 ## Tooling
 
@@ -67,6 +69,7 @@ Express application as middleware, so the frontend and API share one origin.
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Recommended | Comma-separated origins allowed by Better Auth and CORS. |
 | `RESEND_API_KEY` | Yes | Resend API key used to deliver verification emails. A sending-only key is sufficient. |
 | `RESEND_FROM_EMAIL` | Yes | Sender in `Name <email@domain>` format using a Resend-verified domain. |
+| `ORIENTATION_BOOKING_URL` | Recommended | Public scheduling link included in the welcome email after verification. When omitted, the email promises a manual follow-up with available Zoom times. |
 | `VITE_API_BASE_PATH` | Yes | Frontend API prefix. Keep this as `/api` for the current same-origin setup. |
 | `CORS_ORIGIN` | No | Fallback trusted-origin list when `BETTER_AUTH_TRUSTED_ORIGINS` is absent. |
 
@@ -86,6 +89,8 @@ The verification flow is:
 3. Email/password sign-in is blocked until the address is verified.
 4. Opening the verification link confirms the address, creates the session, and
    returns the user to the dashboard.
+5. After verification, a separate welcome email invites the learner to book a
+   private Zoom orientation using `ORIENTATION_BOOKING_URL`.
 
 Resend's `onboarding@resend.dev` sender is useful for initial testing, but it can
 only send to the email address associated with the Resend account. Use a
@@ -139,6 +144,8 @@ needs access to the original request body.
 
 | Route | Purpose |
 | --- | --- |
+| `/` | Public landing page and course catalog. |
+| `/courses/:courseId` | Public course details and orientation call-to-action. |
 | `/sign-up` | Create an account with email and password. |
 | `/sign-in` | Sign in with email and password. |
 | `/verify-email` | Show verification status and resend the email. |
@@ -168,6 +175,7 @@ BETTER_AUTH_URL
 BETTER_AUTH_TRUSTED_ORIGINS
 RESEND_API_KEY
 RESEND_FROM_EMAIL
+ORIENTATION_BOOKING_URL
 VITE_API_BASE_PATH=/api
 ```
 

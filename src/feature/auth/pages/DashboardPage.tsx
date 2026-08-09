@@ -1,6 +1,16 @@
-import { LogOut, Mail, ShieldCheck, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck2,
+  CheckCircle2,
+  LogOut,
+  Mail,
+  ShieldCheck,
+  UserRound,
+  Video,
+} from "lucide-react";
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { courses } from "../../courses/data/courses";
 import { SessionLoader } from "../components/SessionLoader";
 import { authClient } from "../lib/auth-client";
 
@@ -15,6 +25,7 @@ export function DashboardPage() {
 
   const firstName = session.user.name.split(" ")[0] || "there";
   const initial = session.user.name.charAt(0).toUpperCase() || "S";
+  const recommendedCourses = courses.slice(0, 3);
 
   async function handleSignOut() {
     setError(null);
@@ -37,12 +48,18 @@ export function DashboardPage() {
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
-        <div className="brand" aria-label="Skillvera">
+        <Link className="brand" to="/" aria-label="Skillvera home">
           <span className="brand-mark" aria-hidden="true">
             S
           </span>
           <span>Skillvera</span>
-        </div>
+        </Link>
+
+        <nav className="dashboard-nav" aria-label="Dashboard navigation">
+          <Link to="/">Home</Link>
+          <Link to="/#courses">Courses</Link>
+        </nav>
+
         <button
           className="secondary-button"
           type="button"
@@ -54,12 +71,12 @@ export function DashboardPage() {
         </button>
       </header>
 
-      <section className="dashboard-main">
-        <div className="dashboard-intro">
-          <span className="form-kicker">Dashboard</span>
+      <div className="dashboard-main">
+        <section className="dashboard-intro">
+          <span className="form-kicker">Your Skillvera space</span>
           <h1>Welcome, {firstName}.</h1>
-          <p>Your Skillvera account is ready.</p>
-        </div>
+          <p>Your account is ready. Let&apos;s choose a practical place to begin.</p>
+        </section>
 
         {error && (
           <div className="form-alert dashboard-alert" role="alert">
@@ -67,45 +84,111 @@ export function DashboardPage() {
           </div>
         )}
 
-        <section className="account-section" aria-labelledby="account-heading">
-          <div className="account-heading-row">
-            <div>
-              <span className="section-kicker">Profile</span>
-              <h2 id="account-heading">Your account</h2>
-            </div>
-            <div className="avatar" aria-hidden="true">
-              {session.user.image ? (
-                <img src={session.user.image} alt="" />
-              ) : (
-                initial
-              )}
+        <section className="dashboard-orientation">
+          <div className="dashboard-orientation-copy">
+            <span className="dashboard-light-label">Your next step</span>
+            <h2>Book your private Zoom orientation.</h2>
+            <p>
+              Check <strong>{session.user.email}</strong> for your invitation.
+              In this short call, we&apos;ll understand your goal, recommend a
+              course, and agree on a learning rhythm that fits your week.
+            </p>
+            <div className="orientation-status-row">
+              <span>
+                <Mail size={17} /> Invitation by email
+              </span>
+              <span>
+                <Video size={17} /> 20-minute Zoom call
+              </span>
             </div>
           </div>
-
-          <dl className="account-details">
-            <div>
-              <dt>
-                <UserRound size={17} /> Name
-              </dt>
-              <dd>{session.user.name}</dd>
-            </div>
-            <div>
-              <dt>
-                <Mail size={17} /> Email
-              </dt>
-              <dd>{session.user.email}</dd>
-            </div>
-            <div>
-              <dt>
-                <ShieldCheck size={17} /> Account status
-              </dt>
-              <dd className="status-active">
-                {session.user.emailVerified ? "Verified" : "Verification required"}
-              </dd>
-            </div>
-          </dl>
+          <img
+            src="/images/marketing/tutor-guidance.jpg"
+            alt="A tutor guiding a learner through a plan"
+          />
         </section>
-      </section>
+
+        <div className="dashboard-content-grid">
+          <section className="dashboard-courses" aria-labelledby="courses-heading">
+            <div className="dashboard-section-heading">
+              <div>
+                <span className="section-kicker">Explore your options</span>
+                <h2 id="courses-heading">Courses to discuss on your call</h2>
+              </div>
+              <Link to="/#courses">
+                View all <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="dashboard-course-list">
+              {recommendedCourses.map((course) => (
+                <article className="dashboard-course-row" key={course.id}>
+                  <img src={course.image} alt="" />
+                  <div>
+                    <span>
+                      {course.level} / {course.duration}
+                    </span>
+                    <h3>{course.name}</h3>
+                    <p>{course.summary}</p>
+                  </div>
+                  <Link
+                    to={`/courses/${course.id}`}
+                    aria-label={`View ${course.name}`}
+                  >
+                    <ArrowRight size={18} />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <aside className="account-section" aria-labelledby="account-heading">
+            <div className="account-heading-row">
+              <div>
+                <span className="section-kicker">Profile</span>
+                <h2 id="account-heading">Your account</h2>
+              </div>
+              <div className="avatar" aria-hidden="true">
+                {session.user.image ? (
+                  <img src={session.user.image} alt="" />
+                ) : (
+                  initial
+                )}
+              </div>
+            </div>
+
+            <dl className="account-details">
+              <div>
+                <dt>
+                  <UserRound size={17} /> Name
+                </dt>
+                <dd>{session.user.name}</dd>
+              </div>
+              <div>
+                <dt>
+                  <Mail size={17} /> Email
+                </dt>
+                <dd>{session.user.email}</dd>
+              </div>
+              <div>
+                <dt>
+                  <ShieldCheck size={17} /> Account status
+                </dt>
+                <dd className="status-active">
+                  <CheckCircle2 size={16} />
+                  {session.user.emailVerified ? "Verified" : "Verification required"}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <CalendarCheck2 size={17} /> Orientation
+                </dt>
+                <dd>Invitation sent by email</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
     </main>
   );
 }

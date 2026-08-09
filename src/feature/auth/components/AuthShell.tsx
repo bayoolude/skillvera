@@ -18,9 +18,9 @@ export function AuthShell({ children, mode }: AuthShellProps) {
         />
         <div className="auth-visual-shade" />
         <div className="auth-visual-copy">
-          <span className="visual-kicker">Learn with direction</span>
-          <h2>Make every learning hour count.</h2>
-          <p>Build momentum, see your progress, and keep moving forward.</p>
+          <span className="visual-kicker">Start with a clear plan</span>
+          <h2>Your learning path begins with a conversation.</h2>
+          <p>Meet your guide, choose the right course, and build with direction.</p>
         </div>
       </section>
 

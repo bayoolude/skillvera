@@ -58,7 +58,7 @@ export function SignUpPage() {
       <div className="form-heading">
         <span className="form-kicker">Start learning</span>
         <h1>Create your account</h1>
-        <p>Set up your Skillvera space in a moment.</p>
+        <p>Verify your email, then book a private Zoom orientation.</p>
       </div>
 
       {error && (

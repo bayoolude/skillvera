@@ -1,0 +1,120 @@
+@startuml
+title Skillvera email and password authentication flow
+
+skinparam backgroundColor #FFFFFF
+skinparam sequence {
+  ArrowColor #316B52
+  ActorBorderColor #316B52
+  ActorBackgroundColor #EDF5F0
+  LifeLineBorderColor #7A8580
+  LifeLineBackgroundColor #F6F8F6
+  ParticipantBorderColor #AAB5AF
+  ParticipantBackgroundColor #FFFFFF
+  GroupBorderColor #AAB5AF
+  GroupHeaderBackgroundColor #EDF5F0
+}
+
+actor User
+participant "React app\n(authClient)" as Client
+participant "Vercel\n/api rewrite" as Vercel
+participant "Express\nHelmet -> CORS -> logger" as Express
+participant "Better Auth\n/api/auth/*" as Auth
+database MongoDB
+participant "Email service" as Email
+participant Resend
+
+note over Express, Auth
+Better Auth is registered before express.json().
+It must receive the untouched request body.
+end note
+
+== Sign up ==
+User -> Client: Submit name, email, and password
+Client -> Vercel: POST /api/auth/sign-up/email
+Vercel -> Express: Forward request to api/index.ts
+Express -> Auth: Run auth handler
+Auth -> MongoDB: Check email and create user + credential
+MongoDB --> Auth: User (emailVerified = false)
+Auth -> Auth: Create verification token\n(expires in one hour)
+Auth -> Email: sendVerificationEmail(user, verification URL)
+Email -> Resend: Send verification email
+Resend --> Email: Accepted
+Auth --> Client: Account created
+Client -> Client: Navigate to /verify-email?email=...
+Client --> User: Ask user to check inbox
+
+== Verify email ==
+User -> Client: Open verification link
+Client -> Vercel: GET /api/auth/verify-email?token=...&callbackURL=...
+Vercel -> Express: Forward request
+Express -> Auth: Run auth handler
+Auth -> MongoDB: Validate token
+
+alt Token is valid
+  Auth -> MongoDB: Set emailVerified = true
+  Auth -> MongoDB: Create session\n(autoSignInAfterVerification)
+  Auth --> Client: Set session cookie and redirect to callbackURL
+  Client -> Vercel: GET /api/auth/get-session (cookie)
+  Vercel -> Express: Forward request
+  Express -> Auth: Run auth handler
+  Auth -> MongoDB: Read session and user
+  MongoDB --> Auth: Verified user session
+  Auth --> Client: Session
+  Client -> Client: Navigate to /dashboard
+  Client --> User: Show verified account
+else Token is invalid or expired
+  Auth --> Client: Redirect with verification error
+  Client --> User: Offer "Resend verification link"
+end
+
+== Resend verification ==
+User -> Client: Select resend
+Client -> Vercel: POST /api/auth/send-verification-email
+Vercel -> Express: Forward request
+Express -> Auth: Run auth handler
+Auth -> MongoDB: Find unverified user
+Auth -> Auth: Create a fresh verification token
+Auth -> Email: sendVerificationEmail(user, verification URL)
+Email -> Resend: Send replacement email
+Auth --> Client: Generic success response
+Client --> User: Show resend confirmation
+
+note over Auth, Client
+The resend response does not reveal whether an account exists.
+This prevents email-address enumeration.
+end note
+
+== Sign in ==
+User -> Client: Submit email and password
+Client -> Vercel: POST /api/auth/sign-in/email
+Vercel -> Express: Forward request
+Express -> Auth: Run auth handler
+Auth -> MongoDB: Validate user and password
+
+alt Credentials are valid and email is verified
+  Auth -> MongoDB: Create session
+  Auth --> Client: Set session cookie
+  Client -> Client: Navigate to /dashboard
+  Client --> User: Show dashboard
+else Email is not verified
+  Auth -> Email: Send verification email (sendOnSignIn)
+  Email -> Resend: Deliver verification link
+  Auth --> Client: EMAIL_NOT_VERIFIED
+  Client -> Client: Navigate to /verify-email?email=...
+  Client --> User: Ask user to verify email
+else Credentials are invalid
+  Auth --> Client: Authentication error
+  Client --> User: Show sign-in error
+end
+
+== Sign out ==
+User -> Client: Select sign out
+Client -> Vercel: POST /api/auth/sign-out (cookie)
+Vercel -> Express: Forward request
+Express -> Auth: Run auth handler
+Auth -> MongoDB: Delete session
+Auth --> Client: Clear session cookie
+Client -> Client: Navigate to /sign-in
+Client --> User: Show sign-in page
+
+@enduml

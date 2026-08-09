@@ -1,0 +1,7 @@
+{
+  "plantuml.commandArgs": [
+    "-Djava.awt.headless=true"
+  ],
+  "plantuml.java": "/opt/homebrew/opt/openjdk@21/bin/java",
+  "plantuml.render": "Local"
+}

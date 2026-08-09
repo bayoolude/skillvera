@@ -71,6 +71,10 @@ export function VerifyEmailPage() {
               " your email address."
             )}
           </p>
+          <p className="verification-next-step">
+            Once verified, we&apos;ll send your private Zoom orientation
+            invitation.
+          </p>
         </div>
 
         {error && (
