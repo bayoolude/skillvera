@@ -20,7 +20,7 @@ const learningSteps = [
     icon: CalendarCheck2,
     number: "01",
     title: "Meet your learning guide",
-    text: "Start with a private Zoom orientation so we understand your goals, experience, and weekly availability.",
+    text: "Start with a private Google Meet orientation so we understand your goals, experience, and weekly availability.",
   },
   {
     icon: Video,
@@ -91,7 +91,7 @@ export function LandingPage() {
 
           <div className="landing-hero-signals" aria-label="Program highlights">
             <span>
-              <Video size={17} /> Live on Zoom
+              <Video size={17} /> Live on Google Meet
             </span>
             <span>
               <MessagesSquare size={17} /> Tutor feedback
@@ -199,8 +199,9 @@ export function LandingPage() {
             <h2>A private orientation before the coursework begins.</h2>
             <p>
               Once you verify your account, we email you an invitation to a
-              short Zoom call. We use it to understand your target, recommend a
-              starting point, and agree on a realistic learning rhythm.
+              short Google Meet call. We use it to understand your target,
+              recommend a starting point, and agree on a realistic learning
+              rhythm.
             </p>
             <ul>
               <li>

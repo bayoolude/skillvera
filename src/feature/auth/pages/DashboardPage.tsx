@@ -91,7 +91,7 @@ export function DashboardPage() {
         <section className="dashboard-orientation">
           <div className="dashboard-orientation-copy">
             <span className="dashboard-light-label">Your next step</span>
-            <h2>Book your private Zoom orientation.</h2>
+            <h2>Join your private Google Meet orientation.</h2>
             <p>
               Check <strong>{session.user.email}</strong> for your invitation.
               In this short call, we&apos;ll understand your goal, recommend a
@@ -99,10 +99,10 @@ export function DashboardPage() {
             </p>
             <div className="orientation-status-row">
               <span>
-                <Mail size={17} /> Invitation by email
+                <Mail size={17} /> Meeting link by email
               </span>
               <span>
-                <Video size={17} /> 20-minute Zoom call
+                <Video size={17} /> 20-minute Google Meet call
               </span>
             </div>
           </div>

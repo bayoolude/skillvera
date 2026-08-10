@@ -37,13 +37,13 @@ function getFromAddress() {
   throw new Error("RESEND_FROM_EMAIL is not set");
 }
 
-function getOrientationBookingURL() {
-  const value = process.env.ORIENTATION_BOOKING_URL?.trim();
+function getOrientationMeetingURL() {
+  const value = process.env.ORIENTATION_MEETING_URL?.trim();
   if (!value) return null;
 
   const url = new URL(value);
   if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error("ORIENTATION_BOOKING_URL must use http or https");
+    throw new Error("ORIENTATION_MEETING_URL must use http or https");
   }
 
   return url.toString();
@@ -128,26 +128,29 @@ export function sendVerificationEmail({
 
 export function sendOrientationEmail({ name, to }: OrientationEmailInput) {
   const safeName = escapeHtml(name || "there");
-  const bookingURL = getOrientationBookingURL();
-  const safeBookingURL = bookingURL ? escapeHtml(bookingURL) : null;
-  const bookingText = bookingURL
-    ? `Choose a convenient time for your call: ${bookingURL}`
-    : "We will follow up at this email address with available Zoom times.";
-  const bookingAction = safeBookingURL
-    ? `<a href="${safeBookingURL}" style="display:inline-block;margin-top:8px;padding:13px 18px;border-radius:6px;background:#316b52;color:#ffffff;text-decoration:none;font-weight:700">Book your orientation</a>`
-    : '<p style="margin:20px 0 0;padding:14px 16px;border-left:3px solid #d8745f;background:#fff6f3;line-height:1.6;color:#4d5955">We will follow up at this email address with available Zoom times.</p>';
+  const meetingURL = getOrientationMeetingURL();
+  const safeMeetingURL = meetingURL ? escapeHtml(meetingURL) : null;
+  const meetingText = meetingURL
+    ? [
+        "We will confirm your orientation time separately.",
+        `Join the Google Meet at the agreed time: ${meetingURL}`,
+      ].join("\n")
+    : "We will follow up at this email address with your orientation time and Google Meet link.";
+  const meetingAction = safeMeetingURL
+    ? `<p style="margin:20px 0 12px;line-height:1.6;color:#4d5955">We will confirm your orientation time separately. Use this room at the agreed time:</p><a href="${safeMeetingURL}" style="display:inline-block;padding:13px 18px;border-radius:6px;background:#316b52;color:#ffffff;text-decoration:none;font-weight:700">Join Google Meet</a>`
+    : '<p style="margin:20px 0 0;padding:14px 16px;border-left:3px solid #d8745f;background:#fff6f3;line-height:1.6;color:#4d5955">We will follow up at this email address with your orientation time and Google Meet link.</p>';
 
   sendInBackground({
     to,
-    subject: "Welcome to Skillvera - book your orientation",
+    subject: "Welcome to Skillvera - your Google Meet orientation",
     text: [
       `Hi ${name || "there"},`,
       "",
       "Your Skillvera account is verified and your private orientation is the next step.",
       "",
-      "This is a short Zoom call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.",
+      "This is a short Google Meet call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.",
       "",
-      bookingText,
+      meetingText,
       "",
       "We look forward to meeting you.",
       "Skillvera",
@@ -162,8 +165,8 @@ export function sendOrientationEmail({ name, to }: OrientationEmailInput) {
             <p style="margin:0 0 10px;color:#d8745f;font-size:12px;font-weight:700;text-transform:uppercase">Welcome to Skillvera</p>
             <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;color:#17211f">Your private orientation is next</h1>
             <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Hi ${safeName},</p>
-            <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Your account is verified. The next step is a short Zoom call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.</p>
-            ${bookingAction}
+            <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Your account is verified. The next step is a short Google Meet call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.</p>
+            ${meetingAction}
             <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#7a8580">We look forward to meeting you.<br />The Skillvera team</p>
           </div>
         </div>

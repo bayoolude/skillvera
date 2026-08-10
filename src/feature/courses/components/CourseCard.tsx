@@ -46,7 +46,7 @@ export function CourseCard({ course }: CourseCardProps) {
             <dt>
               <Video size={15} /> Format
             </dt>
-            <dd>Live on Zoom</dd>
+            <dd>Live on Google Meet</dd>
           </div>
         </dl>
 

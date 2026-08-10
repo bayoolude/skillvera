@@ -126,7 +126,7 @@ export function CourseDetailsPage() {
                   <dt>
                     <MonitorPlay size={17} /> Delivery
                   </dt>
-                  <dd>Live tutor-led Zoom sessions</dd>
+                  <dd>Live tutor-led Google Meet sessions</dd>
                 </div>
               </dl>
               <Link

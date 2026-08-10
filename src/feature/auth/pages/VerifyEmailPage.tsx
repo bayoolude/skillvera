@@ -72,8 +72,8 @@ export function VerifyEmailPage() {
             )}
           </p>
           <p className="verification-next-step">
-            Once verified, we&apos;ll send your private Zoom orientation
-            invitation.
+            Once verified, we&apos;ll send your private Google Meet orientation
+            details.
           </p>
         </div>
 

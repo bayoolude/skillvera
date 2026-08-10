@@ -69,7 +69,7 @@ Express application as middleware, so the frontend and API share one origin.
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Recommended | Comma-separated origins allowed by Better Auth and CORS. |
 | `RESEND_API_KEY` | Yes | Resend API key used to deliver verification emails. A sending-only key is sufficient. |
 | `RESEND_FROM_EMAIL` | Yes | Sender in `Name <email@domain>` format using a Resend-verified domain. |
-| `ORIENTATION_BOOKING_URL` | Recommended | Public scheduling link included in the welcome email after verification. When omitted, the email promises a manual follow-up with available Zoom times. |
+| `ORIENTATION_MEETING_URL` | Recommended | Server-side Google Meet room included in the welcome email after verification. When omitted, the email promises a manual follow-up with the meeting details. |
 | `VITE_API_BASE_PATH` | Yes | Frontend API prefix. Keep this as `/api` for the current same-origin setup. |
 | `CORS_ORIGIN` | No | Fallback trusted-origin list when `BETTER_AUTH_TRUSTED_ORIGINS` is absent. |
 
@@ -89,8 +89,9 @@ The verification flow is:
 3. Email/password sign-in is blocked until the address is verified.
 4. Opening the verification link confirms the address, creates the session, and
    returns the user to the dashboard.
-5. After verification, a separate welcome email invites the learner to book a
-   private Zoom orientation using `ORIENTATION_BOOKING_URL`.
+5. After verification, a separate welcome email shares the private Google Meet
+   room using `ORIENTATION_MEETING_URL`. The team confirms the call time
+   separately.
 
 Resend's `onboarding@resend.dev` sender is useful for initial testing, but it can
 only send to the email address associated with the Resend account. Use a
@@ -175,7 +176,7 @@ BETTER_AUTH_URL
 BETTER_AUTH_TRUSTED_ORIGINS
 RESEND_API_KEY
 RESEND_FROM_EMAIL
-ORIENTATION_BOOKING_URL
+ORIENTATION_MEETING_URL
 VITE_API_BASE_PATH=/api
 ```
 
