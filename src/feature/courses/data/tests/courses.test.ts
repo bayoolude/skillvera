@@ -11,4 +11,27 @@ describe("course catalog", () => {
     expect(getCourseById("react-apps")?.name).toBe("Build React Apps with AI");
     expect(getCourseById("missing-course")).toBeUndefined();
   });
+
+  it("includes the complete DevOps and cloud-native pathway", () => {
+    const devopsText = courses
+      .filter((course) => course.track === "DevOps & Cloud Native")
+      .map((course) =>
+        [course.name, course.description, ...course.highlights].join(" "),
+      )
+      .join(" ");
+
+    for (const technology of [
+      "Linux",
+      "Git",
+      "networking",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "GitHub Actions",
+      "Argo CD",
+    ]) {
+      expect(devopsText).toContain(technology);
+    }
+  });
 });

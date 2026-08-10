@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   ArrowRight,
+  BadgeCheck,
   CalendarDays,
   CheckCircle2,
   Clock3,
@@ -53,6 +54,12 @@ export function CourseDetailsPage() {
               <span>{course.category}</span>
               <span>{course.level}</span>
             </div>
+            {course.credential && (
+              <div className="course-detail-credential">
+                <BadgeCheck size={19} />
+                <span>{course.credential}</span>
+              </div>
+            )}
             <h1>{course.name}</h1>
             <p>{course.summary}</p>
           </div>
@@ -95,6 +102,12 @@ export function CourseDetailsPage() {
             <img src={course.image} alt="" />
             <div className="course-enrollment-content">
               <span className="enrollment-status">Enrollment open</span>
+              {course.credential && (
+                <p className="enrollment-credential">
+                  <BadgeCheck size={17} />
+                  <span>{course.credential}</span>
+                </p>
+              )}
               <strong className="course-price">{course.price}</strong>
               <dl>
                 <div>

@@ -25,7 +25,11 @@ export function DashboardPage() {
 
   const firstName = session.user.name.split(" ")[0] || "there";
   const initial = session.user.name.charAt(0).toUpperCase() || "S";
-  const recommendedCourses = courses.slice(0, 3);
+  const recommendedCourses = courses.filter((course) =>
+    ["first-website", "devops-foundations", "kubernetes-helm"].includes(
+      course.id,
+    ),
+  );
 
   async function handleSignOut() {
     setError(null);

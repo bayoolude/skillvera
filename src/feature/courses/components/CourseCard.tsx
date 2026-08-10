@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3, Video } from "lucide-react";
+import { ArrowRight, BadgeCheck, Clock3, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Course } from "../data/courses";
 
@@ -14,10 +14,17 @@ export function CourseCard({ course }: CourseCardProps) {
         to={`/courses/${course.id}`}
         aria-label={`View ${course.name}`}
       >
-        <img src={course.image} alt="" />
+        <img src={course.cardImage ?? course.image} alt="" />
       </Link>
 
       <div className="course-card-body">
+        {course.credential && (
+          <div className="course-card-credential">
+            <BadgeCheck size={17} />
+            <span>{course.credential}</span>
+          </div>
+        )}
+
         <div className="course-card-meta">
           <span>{course.category}</span>
           <span>{course.level}</span>

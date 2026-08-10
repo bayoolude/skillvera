@@ -16,6 +16,7 @@ export function PublicFooter() {
 
         <nav aria-label="Footer navigation">
           <Link to="/#courses">Courses</Link>
+          <Link to="/#devops">DevOps</Link>
           <Link to="/#how-it-works">How it works</Link>
           <Link to="/sign-in">Sign in</Link>
           <Link to="/sign-up">Create account</Link>

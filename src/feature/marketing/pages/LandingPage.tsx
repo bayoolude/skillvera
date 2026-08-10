@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  BadgeCheck,
   CalendarCheck2,
   CheckCircle2,
   Code2,
@@ -35,6 +36,13 @@ const learningSteps = [
   },
 ];
 
+const softwareCourses = courses.filter(
+  (course) => course.track === "Software Development",
+);
+const devopsCourses = courses.filter(
+  (course) => course.track === "DevOps & Cloud Native",
+);
+
 export function LandingPage() {
   const location = useLocation();
 
@@ -66,9 +74,9 @@ export function LandingPage() {
             <span className="landing-eyebrow">Live, guided tech education</span>
             <h1>Skillvera live tech courses</h1>
             <p>
-              Build practical software with a tutor in the room, a clear path
-              between sessions, and an orientation call shaped around where you
-              want to go.
+              Build practical software and cloud infrastructure with a tutor in
+              the room, a clear path between sessions, and an orientation call
+              shaped around where you want to go.
             </p>
             <div className="landing-hero-actions">
               <a className="landing-primary-action" href="#courses">
@@ -89,7 +97,7 @@ export function LandingPage() {
               <MessagesSquare size={17} /> Tutor feedback
             </span>
             <span>
-              <CheckCircle2 size={17} /> Portfolio projects
+              <BadgeCheck size={17} /> Kubestronaut-led K8s
             </span>
           </div>
         </section>
@@ -98,16 +106,55 @@ export function LandingPage() {
           <div className="section-heading-row">
             <div>
               <span className="section-label">Current learning paths</span>
-              <h2>Choose the skill you want to build next.</h2>
+              <h2>Software builders and cloud engineers start here.</h2>
             </div>
             <p>
-              Each path combines live classes, practical work, and direct
-              support. Start with the course that matches your current level.
+              Choose a focused software or DevOps path. Every course combines
+              live classes, practical work, and direct support.
             </p>
           </div>
 
+          <div className="course-track-heading">
+            <div>
+              <span>Path 01</span>
+              <h3>Software Development</h3>
+            </div>
+            <p>Frontend, backend, and fullstack products built for real users.</p>
+          </div>
           <div className="course-grid">
-            {courses.map((course) => (
+            {softwareCourses.map((course) => (
+              <CourseCard course={course} key={course.id} />
+            ))}
+          </div>
+
+          <div className="devops-proof" id="devops">
+            <div className="devops-proof-icon" aria-hidden="true">
+              <BadgeCheck size={26} />
+            </div>
+            <div>
+              <span className="section-label">Cloud-native credibility</span>
+              <h3>Learn Kubernetes from a Kubestronaut.</h3>
+              <p>
+                Build the foundations first, then move through containers,
+                Kubernetes, Helm, CI/CD, and GitOps with guidance grounded in
+                the real cloud-native ecosystem.
+              </p>
+            </div>
+            <Link to="/courses/kubernetes-helm">
+              <span>Explore Kubernetes</span>
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className="course-track-heading course-track-heading-devops">
+            <div>
+              <span>Path 02</span>
+              <h3>DevOps & Cloud Native</h3>
+            </div>
+            <p>Linux and AWS foundations through Kubernetes and GitOps delivery.</p>
+          </div>
+          <div className="course-grid">
+            {devopsCourses.map((course) => (
               <CourseCard course={course} key={course.id} />
             ))}
           </div>

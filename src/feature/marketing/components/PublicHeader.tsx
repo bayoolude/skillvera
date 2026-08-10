@@ -23,6 +23,7 @@ export function PublicHeader() {
 
         <nav className="public-nav" aria-label="Primary navigation">
           <Link to="/#courses">Courses</Link>
+          <Link to="/#devops">DevOps</Link>
           <Link to="/#how-it-works">How it works</Link>
           <Link to="/#orientation">Orientation</Link>
         </nav>
@@ -60,6 +61,9 @@ export function PublicHeader() {
         <nav className="mobile-nav" aria-label="Mobile navigation">
           <Link to="/#courses" onClick={closeMenu}>
             Courses
+          </Link>
+          <Link to="/#devops" onClick={closeMenu}>
+            DevOps
           </Link>
           <Link to="/#how-it-works" onClick={closeMenu}>
             How it works
