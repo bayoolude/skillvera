@@ -175,7 +175,7 @@ export const courses: Course[] = [
       "Troubleshoot logs, services, and connectivity before reaching for Kubernetes",
     ],
     requirements: [
-      "No previous DevOps experience",
+      "No previous DevOps experience is required",
       "A laptop with a reliable internet connection",
     ],
   },
