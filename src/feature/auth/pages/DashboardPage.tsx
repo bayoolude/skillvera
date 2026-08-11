@@ -91,20 +91,25 @@ export function DashboardPage() {
         <section className="dashboard-orientation">
           <div className="dashboard-orientation-copy">
             <span className="dashboard-light-label">Your next step</span>
-            <h2>Join your private Google Meet orientation.</h2>
+            <h2>Join a live group orientation.</h2>
             <p>
-              Check <strong>{session.user.email}</strong> for your invitation.
-              In this short call, we&apos;ll understand your goal, recommend a
-              course, and agree on a learning rhythm that fits your week.
+              Choose a September session, meet the Skillvera team, and learn
+              alongside a small group. Your invitation will be sent to{" "}
+              <strong>{session.user.email}</strong> once booking goes live.
             </p>
             <div className="orientation-status-row">
               <span>
-                <Mail size={17} /> Meeting link by email
+                <Mail size={17} /> Google Meet link by email
               </span>
               <span>
-                <Video size={17} /> 20-minute Google Meet call
+                <Video size={17} /> 60-minute group session
               </span>
             </div>
+            <Link className="dashboard-orientation-action" to="/calendar">
+              <CalendarCheck2 size={18} />
+              <span>Choose an orientation time</span>
+              <ArrowRight size={17} />
+            </Link>
           </div>
           <img
             src="/images/marketing/tutor-guidance.jpg"

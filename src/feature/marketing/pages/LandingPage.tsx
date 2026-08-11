@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { authClient } from "../../auth/lib/auth-client";
 import { CourseCard } from "../../courses/components/CourseCard";
 import { courses } from "../../courses/data/courses";
 import { PublicFooter } from "../components/PublicFooter";
@@ -20,7 +21,7 @@ const learningSteps = [
     icon: CalendarCheck2,
     number: "01",
     title: "Meet your learning guide",
-    text: "Start with a private Google Meet orientation so we understand your goals, experience, and weekly availability.",
+    text: "Start with a live group orientation so we understand your goals, experience, and weekly availability.",
   },
   {
     icon: Video,
@@ -45,6 +46,7 @@ const devopsCourses = courses.filter(
 
 export function LandingPage() {
   const location = useLocation();
+  const { data: session, isPending } = authClient.useSession();
 
   useEffect(() => {
     const targetId = location.hash.slice(1);
@@ -83,9 +85,19 @@ export function LandingPage() {
                 <span>Explore courses</span>
                 <ArrowRight size={18} />
               </a>
-              <Link className="landing-secondary-action" to="/sign-up">
-                Create your account
-              </Link>
+              {isPending ? (
+                <span
+                  className="landing-secondary-action account-action-placeholder"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Link
+                  className="landing-secondary-action"
+                  to={session ? "/dashboard" : "/sign-up"}
+                >
+                  {session ? "Go to dashboard" : "Create your account"}
+                </Link>
+              )}
             </div>
           </div>
 
@@ -196,10 +208,10 @@ export function LandingPage() {
           </div>
           <div className="orientation-copy">
             <span className="section-label">Your first Skillvera session</span>
-            <h2>A private orientation before the coursework begins.</h2>
+            <h2>Choose a group orientation before coursework begins.</h2>
             <p>
-              Once you verify your account, we email you an invitation to a
-              short Google Meet call. We use it to understand your target,
+              Once you verify your account, choose one of our upcoming small
+              group sessions. We use the call to understand your target,
               recommend a starting point, and agree on a realistic learning
               rhythm.
             </p>
@@ -214,10 +226,28 @@ export function LandingPage() {
                 <CheckCircle2 size={18} /> Time to ask questions before committing
               </li>
             </ul>
-            <Link className="orientation-action" to="/sign-up">
-              <MailCheck size={18} />
-              <span>Register for an orientation</span>
-            </Link>
+            {isPending ? (
+              <span
+                className="orientation-action account-action-placeholder"
+                aria-hidden="true"
+              />
+            ) : (
+              <Link
+                className="orientation-action"
+                to={session ? "/calendar" : "/sign-up"}
+              >
+                {session ? (
+                  <CalendarCheck2 size={18} />
+                ) : (
+                  <MailCheck size={18} />
+                )}
+                <span>
+                  {session
+                    ? "Choose your group session"
+                    : "Register for an orientation"}
+                </span>
+              </Link>
+            )}
           </div>
         </section>
 
@@ -226,10 +256,17 @@ export function LandingPage() {
             <span className="section-label">Start with a conversation</span>
             <h2>Build a learning plan you can actually finish.</h2>
           </div>
-          <Link to="/sign-up">
-            <span>Create your account</span>
-            <ArrowRight size={18} />
-          </Link>
+          {isPending ? (
+            <span
+              className="landing-final-action-placeholder"
+              aria-hidden="true"
+            />
+          ) : (
+            <Link to={session ? "/dashboard" : "/sign-up"}>
+              <span>{session ? "Open dashboard" : "Create your account"}</span>
+              <ArrowRight size={18} />
+            </Link>
+          )}
         </section>
       </main>
 
