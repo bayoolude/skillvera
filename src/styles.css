@@ -528,6 +528,13 @@ a:focus-visible {
   gap: 18px;
 }
 
+.header-auth-placeholder {
+  width: 260px;
+  height: 40px;
+  border-radius: 6px;
+  background: #edf1ef;
+}
+
 .header-cta,
 .header-dashboard-link {
   min-height: 40px;
@@ -547,10 +554,33 @@ a:focus-visible {
     border-color 140ms ease;
 }
 
-.header-cta:hover,
-.header-dashboard-link:hover {
+.header-dashboard-link {
+  color: #316b52;
+  background: #ffffff;
+}
+
+.header-cta:hover {
   border-color: #245440;
   background: #245440;
+}
+
+.header-dashboard-link:hover {
+  border-color: #9fb2a8;
+  color: #245440;
+  background: #edf4f0;
+}
+
+.account-action-placeholder,
+.landing-final-action-placeholder {
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.landing-final-action-placeholder {
+  width: 188px;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
 }
 
 .mobile-menu-button {
@@ -1634,12 +1664,501 @@ a:focus-visible {
   color: #f2a18f;
 }
 
+.dashboard-orientation-action {
+  width: fit-content;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  padding: 0 15px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 740;
+}
+
+.dashboard-orientation-action svg:last-child {
+  margin-left: 3px;
+}
+
+.dashboard-orientation-action:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .dashboard-orientation > img {
   width: 100%;
   height: 100%;
   min-height: 330px;
   display: block;
   object-fit: cover;
+}
+
+.calendar-page-shell {
+  background: #f5f7f5;
+}
+
+.calendar-page {
+  width: min(calc(100% - 48px), 1180px);
+  margin: 0 auto;
+  padding: 64px 0 96px;
+}
+
+.calendar-page-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px;
+}
+
+.calendar-page-heading > a {
+  grid-column: 1 / -1;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #52605b;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.calendar-page-heading h1 {
+  margin: 12px 0 0;
+  color: #17211f;
+  font-size: 2.45rem;
+  line-height: 1.08;
+}
+
+.calendar-page-heading p {
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: #66736e;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.calendar-prototype-status {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #cbd5d0;
+  border-radius: 5px;
+  color: #486157;
+  background: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 720;
+}
+
+.calendar-tool {
+  margin-top: 36px;
+  overflow: hidden;
+  border: 1px solid #d5ddd8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(22, 38, 32, 0.07);
+}
+
+.orientation-scheduler {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 0.9fr);
+}
+
+.orientation-scheduler-state {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 36px;
+  color: #5f6d67;
+  font-size: 0.84rem;
+  font-weight: 680;
+}
+
+.orientation-scheduler-error {
+  flex-direction: column;
+  text-align: center;
+}
+
+.orientation-scheduler-error p {
+  margin: 0;
+}
+
+.orientation-scheduler-error button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 0 13px;
+  border: 1px solid #9fb2a8;
+  border-radius: 5px;
+  color: #285c44;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 720;
+  cursor: pointer;
+}
+
+.orientation-calendar-panel,
+.orientation-booking-panel {
+  min-width: 0;
+  padding: 38px;
+}
+
+.orientation-booking-panel {
+  border-left: 1px solid #dce3df;
+  background: #fbfcfb;
+}
+
+.orientation-tool-heading h2 {
+  margin: 10px 0 0;
+  color: #17211f;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.orientation-tool-heading p {
+  margin: 10px 0 0;
+  color: #66736e;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.orientation-calendar-panel .react-calendar {
+  width: 100%;
+  margin-top: 28px;
+  border: 0;
+  color: #27332f;
+  background: transparent;
+  font-family: inherit;
+}
+
+.orientation-calendar-panel .react-calendar button {
+  color: inherit;
+  font: inherit;
+}
+
+.orientation-calendar-panel .react-calendar__navigation {
+  height: 46px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.orientation-calendar-panel .react-calendar__navigation button {
+  min-width: 42px;
+  border-radius: 5px;
+  color: #34433e;
+  background: transparent;
+}
+
+.orientation-calendar-panel .react-calendar__navigation button:enabled:hover,
+.orientation-calendar-panel .react-calendar__navigation button:enabled:focus {
+  background: #edf2ef;
+}
+
+.orientation-calendar-panel .react-calendar__navigation__label {
+  font-size: 0.92rem;
+  font-weight: 760;
+}
+
+.orientation-calendar-panel .react-calendar__month-view__weekdays {
+  color: #7a8681;
+  font-size: 0.68rem;
+  font-weight: 760;
+  text-transform: uppercase;
+}
+
+.orientation-calendar-panel .react-calendar__month-view__weekdays abbr {
+  text-decoration: none;
+}
+
+.orientation-calendar-panel .react-calendar__tile {
+  min-height: 62px;
+  position: relative;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  font-size: 0.84rem;
+}
+
+.orientation-calendar-panel .react-calendar__tile:disabled {
+  color: #b2bbb7;
+  background: transparent;
+}
+
+.orientation-calendar-panel .orientation-date-available {
+  color: #244f3c;
+  background: #edf4f0;
+  font-weight: 780;
+}
+
+.orientation-calendar-panel .orientation-date-available:enabled:hover,
+.orientation-calendar-panel .orientation-date-available:enabled:focus {
+  color: #173c2b;
+  background: #dcece3;
+}
+
+.orientation-calendar-panel .react-calendar__tile--active,
+.orientation-calendar-panel .react-calendar__tile--active:enabled:hover,
+.orientation-calendar-panel .react-calendar__tile--active:enabled:focus {
+  color: #ffffff;
+  background: #316b52;
+}
+
+.orientation-date-dot {
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  right: 50%;
+  bottom: 9px;
+  border-radius: 50%;
+  background: #d56f5d;
+  transform: translateX(50%);
+}
+
+.react-calendar__tile--active .orientation-date-dot {
+  background: #ffffff;
+}
+
+.orientation-calendar-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #68756f;
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.orientation-calendar-note > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d56f5d;
+}
+
+.orientation-slot-list {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.orientation-slot-list legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.orientation-slot-option {
+  display: grid;
+  grid-template-columns: 18px 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  padding: 10px 13px;
+  border: 1px solid #d8e0dc;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.orientation-slot-option:hover {
+  border-color: #91a69c;
+}
+
+.orientation-slot-option-selected {
+  border-color: #316b52;
+  background: #f2f7f4;
+  box-shadow: inset 3px 0 #316b52;
+}
+
+.orientation-slot-option-disabled {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+
+.orientation-slot-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #316b52;
+}
+
+.orientation-slot-date {
+  min-height: 48px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border-right: 1px solid #e0e6e3;
+}
+
+.orientation-slot-date small {
+  color: #78847f;
+  font-size: 0.62rem;
+  font-weight: 760;
+  text-transform: uppercase;
+}
+
+.orientation-slot-date strong {
+  color: #22312c;
+  font-size: 1.05rem;
+}
+
+.orientation-slot-details {
+  display: grid;
+  gap: 5px;
+}
+
+.orientation-slot-details > strong {
+  color: #26342f;
+  font-size: 0.8rem;
+}
+
+.orientation-slot-details > span,
+.orientation-slot-capacity {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #718079;
+  font-size: 0.7rem;
+  font-weight: 640;
+}
+
+.orientation-slot-capacity {
+  color: #496456;
+  white-space: nowrap;
+}
+
+.orientation-booking-fields {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.orientation-booking-fields label {
+  display: grid;
+  gap: 7px;
+}
+
+.orientation-booking-fields label > span {
+  color: #52605b;
+  font-size: 0.72rem;
+  font-weight: 720;
+}
+
+.orientation-booking-fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfd8d3;
+  border-radius: 5px;
+  color: #25322e;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.orientation-booking-fields input[readonly] {
+  color: #66736e;
+  background: #f1f4f2;
+}
+
+.orientation-booking-fields input:focus {
+  border-color: #316b52;
+  outline: 3px solid rgba(49, 107, 82, 0.13);
+}
+
+.orientation-booking-submit {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #285c44;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 760;
+  cursor: pointer;
+}
+
+.orientation-booking-submit:hover:not(:disabled) {
+  background: #1f4b37;
+}
+
+.orientation-booking-submit:disabled {
+  color: #8e9994;
+  background: #e2e7e4;
+  cursor: not-allowed;
+}
+
+.orientation-booking-submit-confirmed:disabled {
+  color: #285c44;
+  background: #dcece3;
+}
+
+.orientation-booking-error {
+  margin-top: 16px;
+  padding: 11px 13px;
+  border-left: 3px solid #c65e4b;
+  color: #7e3428;
+  background: #fff2ef;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.orientation-booking-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid #bed5c8;
+  border-radius: 6px;
+  color: #285c44;
+  background: #eef6f1;
+}
+
+.orientation-booking-confirmation > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.orientation-booking-confirmation strong {
+  font-size: 0.8rem;
+}
+
+.orientation-booking-confirmation p {
+  margin: 5px 0 0;
+  color: #4f655b;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.orientation-booking-confirmation span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #587066;
+  font-size: 0.68rem;
+  font-weight: 680;
 }
 
 .dashboard-content-grid {
@@ -2012,6 +2531,15 @@ a:focus-visible {
   .account-section {
     width: min(100%, 620px);
   }
+
+  .orientation-scheduler {
+    grid-template-columns: 1fr;
+  }
+
+  .orientation-booking-panel {
+    border-top: 1px solid #dce3df;
+    border-left: 0;
+  }
 }
 
 @media (max-width: 680px) {
@@ -2099,7 +2627,8 @@ a:focus-visible {
   .landing-final-cta,
   .public-footer-inner,
   .course-detail-hero-content,
-  .course-detail-layout {
+  .course-detail-layout,
+  .calendar-page {
     width: min(calc(100% - 36px), 1180px);
   }
 
@@ -2314,6 +2843,47 @@ a:focus-visible {
 
   .account-section {
     padding: 22px;
+  }
+
+  .calendar-page {
+    padding: 48px 0 68px;
+  }
+
+  .calendar-page-heading {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 20px;
+  }
+
+  .calendar-page-heading h1 {
+    font-size: 2rem;
+  }
+
+  .calendar-prototype-status {
+    justify-self: start;
+  }
+
+  .calendar-tool {
+    margin-top: 28px;
+  }
+
+  .orientation-calendar-panel,
+  .orientation-booking-panel {
+    padding: 26px 20px;
+  }
+
+  .orientation-calendar-panel .react-calendar__tile {
+    min-height: 52px;
+  }
+
+  .orientation-slot-option {
+    grid-template-columns: 16px 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .orientation-slot-capacity {
+    grid-column: 3;
   }
 }
 

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Menu, X } from "lucide-react";
+import { CalendarCheck2, LayoutDashboard, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { authClient } from "../../auth/lib/auth-client";
@@ -29,11 +29,19 @@ export function PublicHeader() {
         </nav>
 
         <div className="public-actions">
-          {!isPending && session ? (
-            <Link className="header-dashboard-link" to="/dashboard">
-              <LayoutDashboard size={17} />
-              <span>Dashboard</span>
-            </Link>
+          {isPending ? (
+            <span className="header-auth-placeholder" aria-hidden="true" />
+          ) : session ? (
+            <>
+              <Link className="header-dashboard-link" to="/dashboard">
+                <LayoutDashboard size={17} />
+                <span>Dashboard</span>
+              </Link>
+              <Link className="header-cta" to="/calendar">
+                <CalendarCheck2 size={17} />
+                <span>Book orientation</span>
+              </Link>
+            </>
           ) : (
             <>
               <Link className="header-sign-in" to="/sign-in">
@@ -71,10 +79,15 @@ export function PublicHeader() {
           <Link to="/#orientation" onClick={closeMenu}>
             Orientation
           </Link>
-          {!isPending && session ? (
-            <Link to="/dashboard" onClick={closeMenu}>
-              Dashboard
-            </Link>
+          {isPending ? null : session ? (
+            <div className="mobile-nav-actions">
+              <Link to="/dashboard" onClick={closeMenu}>
+                Dashboard
+              </Link>
+              <Link className="header-cta" to="/calendar" onClick={closeMenu}>
+                Book orientation
+              </Link>
+            </div>
           ) : (
             <div className="mobile-nav-actions">
               <Link to="/sign-in" onClick={closeMenu}>
