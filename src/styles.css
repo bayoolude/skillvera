@@ -1018,9 +1018,48 @@ a:focus-visible {
   padding-top: 22px;
 }
 
-.course-card-footer strong {
+.course-pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.course-pricing-offer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.course-pricing-offer s {
+  color: #7a8580;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.course-pricing-offer span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #8b3526;
+  background: #fbe9e4;
+  font-size: 0.65rem;
+  font-weight: 780;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.course-pricing strong {
   color: #17211f;
-  font-size: 0.9rem;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.course-pricing-compact strong {
+  font-size: 0.92rem;
 }
 
 .course-details-link {
@@ -1448,12 +1487,8 @@ a:focus-visible {
   background: #eff8f2;
 }
 
-.course-price {
-  display: block;
+.course-enrollment-content > .course-pricing {
   margin-top: 14px;
-  color: #17211f;
-  font-size: 1.55rem;
-  line-height: 1.2;
 }
 
 .course-enrollment-content dl {

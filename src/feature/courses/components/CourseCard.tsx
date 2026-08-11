@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, Clock3, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Course } from "../data/courses";
+import { CoursePrice } from "./CoursePrice";
 
 interface CourseCardProps {
   course: Course;
@@ -51,7 +52,7 @@ export function CourseCard({ course }: CourseCardProps) {
         </dl>
 
         <div className="course-card-footer">
-          <strong>{course.price}</strong>
+          <CoursePrice price={course.price} compact />
           <Link className="course-details-link" to={`/courses/${course.id}`}>
             <span>View details</span>
             <ArrowRight size={16} />
