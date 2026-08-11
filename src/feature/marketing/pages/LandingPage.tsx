@@ -243,7 +243,7 @@ export function LandingPage() {
                 )}
                 <span>
                   {session
-                    ? "Choose your group session"
+                    ? "Open orientation"
                     : "Register for an orientation"}
                 </span>
               </Link>

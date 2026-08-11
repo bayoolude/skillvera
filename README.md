@@ -124,6 +124,8 @@ server/
     health/                 # Health endpoint
     hello/                  # Example API endpoint
     orientation/            # Group sessions, booking model, and API routes
+  services/
+    scheduler/              # Reusable calendar schedules and .ics generation
 src/
   feature/auth/             # Auth client, pages, and components
   feature/calendar/         # Orientation calendar and booking client
@@ -143,6 +145,18 @@ The server middleware order is intentional:
 
 Do not place `express.json()` before the Better Auth handler because Better Auth
 needs access to the original request body.
+
+## Calendar Scheduling
+
+`server/services/scheduler/CalendarScheduleManager` owns calendar serialization.
+It accepts one or many absolute session times and can return raw `text/calendar`
+content or an email-ready `.ics` attachment. Email routes provide their domain
+copy and meeting details but must not build calendar files themselves.
+
+The current orientation email attaches an importable calendar file. A true
+course-calendar subscription is a separate future endpoint that serves the
+manager's raw calendar output from a stable authenticated URL so schedule
+updates can reach subscribers.
 
 ## Routes
 

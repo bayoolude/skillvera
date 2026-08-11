@@ -36,7 +36,7 @@ describe("LandingPage", () => {
     );
     expect(
       screen
-        .getByRole("link", { name: "Choose your group session" })
+        .getByRole("link", { name: "Open orientation" })
         .getAttribute("href"),
     ).toBe("/calendar");
   });
