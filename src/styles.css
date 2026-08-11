@@ -1767,6 +1767,44 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1fr) minmax(390px, 0.9fr);
 }
 
+.orientation-scheduler-state {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 36px;
+  color: #5f6d67;
+  font-size: 0.84rem;
+  font-weight: 680;
+}
+
+.orientation-scheduler-error {
+  flex-direction: column;
+  text-align: center;
+}
+
+.orientation-scheduler-error p {
+  margin: 0;
+}
+
+.orientation-scheduler-error button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 0 13px;
+  border: 1px solid #9fb2a8;
+  border-radius: 5px;
+  color: #285c44;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 720;
+  cursor: pointer;
+}
+
 .orientation-calendar-panel,
 .orientation-booking-panel {
   min-width: 0;
@@ -1946,6 +1984,11 @@ a:focus-visible {
   box-shadow: inset 3px 0 #316b52;
 }
 
+.orientation-slot-option-disabled {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+
 .orientation-slot-option input {
   width: 16px;
   height: 16px;
@@ -2063,6 +2106,21 @@ a:focus-visible {
   color: #8e9994;
   background: #e2e7e4;
   cursor: not-allowed;
+}
+
+.orientation-booking-submit-confirmed:disabled {
+  color: #285c44;
+  background: #dcece3;
+}
+
+.orientation-booking-error {
+  margin-top: 16px;
+  padding: 11px 13px;
+  border-left: 3px solid #c65e4b;
+  color: #7e3428;
+  background: #fff2ef;
+  font-size: 0.74rem;
+  line-height: 1.5;
 }
 
 .orientation-booking-confirmation {

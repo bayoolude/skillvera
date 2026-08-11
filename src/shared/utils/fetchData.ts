@@ -1,6 +1,17 @@
 import type { ZodType } from "zod";
 
-const BASE_URL = import.meta.env.VITE_API_BASE_PATH;
+const BASE_URL = import.meta.env.VITE_API_BASE_PATH || "/api";
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+    public readonly code?: string,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
 
 interface CacheEntry {
   data: unknown;
@@ -12,11 +23,26 @@ const cache = new Map<string, CacheEntry>();
 async function rawFetch(method: string, url: string, body?: unknown): Promise<unknown> {
   const res = await fetch(`${BASE_URL}${url}`, {
     method,
+    credentials: "include",
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-  return res.json();
+  const json = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    const payload =
+      typeof json === "object" && json !== null
+        ? (json as { code?: unknown; error?: unknown })
+        : null;
+    const message =
+      typeof payload?.error === "string"
+        ? payload.error
+        : `Request failed: ${res.status}`;
+    const code = typeof payload?.code === "string" ? payload.code : undefined;
+    throw new ApiError(message, res.status, code);
+  }
+
+  return json;
 }
 
 interface GetOptions {

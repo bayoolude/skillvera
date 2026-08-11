@@ -94,8 +94,9 @@ export function DashboardPage() {
             <h2>Join a live group orientation.</h2>
             <p>
               Choose a September session, meet the Skillvera team, and learn
-              alongside a small group. Your invitation will be sent to{" "}
-              <strong>{session.user.email}</strong> once booking goes live.
+              alongside a small group. We&apos;ll send the invitation to{" "}
+              <strong>{session.user.email}</strong> as soon as you reserve a
+              place.
             </p>
             <div className="orientation-status-row">
               <span>

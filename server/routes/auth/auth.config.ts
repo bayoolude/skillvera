@@ -3,7 +3,7 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { getAuthBaseURL, getTrustedOrigins } from "../../config/origins.js";
 import { mongoClient, mongoDatabase } from "../../database/connection.js";
 import {
-  sendOrientationEmail,
+  sendWelcomeEmail,
   sendVerificationEmail,
 } from "../email/index.js";
 
@@ -27,7 +27,7 @@ export const auth = betterAuth({
     expiresIn: 60 * 60,
     afterEmailVerification: async (user) => {
       try {
-        sendOrientationEmail({
+        sendWelcomeEmail({
           name: user.name,
           to: user.email,
         });

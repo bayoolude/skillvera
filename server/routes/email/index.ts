@@ -1,7 +1,8 @@
 import { waitUntil } from "@vercel/functions";
-import { Resend } from "resend";
+import { Resend, type Attachment } from "resend";
 
 interface EmailMessage {
+  attachments?: Attachment[];
   html: string;
   subject: string;
   text: string;
@@ -14,9 +15,22 @@ interface VerificationEmailInput {
   url: string;
 }
 
-interface OrientationEmailInput {
+interface WelcomeEmailInput {
   name: string;
   to: string;
+}
+
+interface OrientationBookingEmailInput {
+  name: string;
+  to: string;
+  slot: {
+    id: string;
+    startsAt: string;
+    fullDate: string;
+    time: string;
+    timeZone: string;
+    durationMinutes: number;
+  };
 }
 
 let resend: Resend | undefined;
@@ -65,6 +79,7 @@ function escapeHtml(value: string) {
 
 async function sendEmail(message: EmailMessage) {
   const { error } = await getResendClient().emails.send({
+    attachments: message.attachments,
     from: getFromAddress(),
     to: message.to,
     subject: message.subject,
@@ -126,33 +141,20 @@ export function sendVerificationEmail({
   });
 }
 
-export function sendOrientationEmail({ name, to }: OrientationEmailInput) {
+export function sendWelcomeEmail({ name, to }: WelcomeEmailInput) {
   const safeName = escapeHtml(name || "there");
-  const meetingURL = getOrientationMeetingURL();
-  const safeMeetingURL = meetingURL ? escapeHtml(meetingURL) : null;
-  const meetingText = meetingURL
-    ? [
-        "We will confirm your orientation time separately.",
-        `Join the Google Meet at the agreed time: ${meetingURL}`,
-      ].join("\n")
-    : "We will follow up at this email address with your orientation time and Google Meet link.";
-  const meetingAction = safeMeetingURL
-    ? `<p style="margin:20px 0 12px;line-height:1.6;color:#4d5955">We will confirm your orientation time separately. Use this room at the agreed time:</p><a href="${safeMeetingURL}" style="display:inline-block;padding:13px 18px;border-radius:6px;background:#316b52;color:#ffffff;text-decoration:none;font-weight:700">Join Google Meet</a>`
-    : '<p style="margin:20px 0 0;padding:14px 16px;border-left:3px solid #d8745f;background:#fff6f3;line-height:1.6;color:#4d5955">We will follow up at this email address with your orientation time and Google Meet link.</p>';
 
   sendInBackground({
     to,
-    subject: "Welcome to Skillvera - your Google Meet orientation",
+    subject: "Welcome to Skillvera - choose your orientation",
     text: [
       `Hi ${name || "there"},`,
       "",
-      "Your Skillvera account is verified and your private orientation is the next step.",
+      "Your Skillvera account is verified.",
       "",
-      "This is a short Google Meet call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.",
+      "Sign in to your dashboard and choose one of the upcoming group orientation sessions. We will email your Google Meet invitation after your place is reserved.",
       "",
-      meetingText,
-      "",
-      "We look forward to meeting you.",
+      "We look forward to learning with you.",
       "Skillvera",
     ].join("\n"),
     html: `
@@ -163,11 +165,117 @@ export function sendOrientationEmail({ name, to }: OrientationEmailInput) {
           </div>
           <div style="padding:32px 28px">
             <p style="margin:0 0 10px;color:#d8745f;font-size:12px;font-weight:700;text-transform:uppercase">Welcome to Skillvera</p>
-            <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;color:#17211f">Your private orientation is next</h1>
+            <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;color:#17211f">Choose your orientation group</h1>
             <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Hi ${safeName},</p>
-            <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Your account is verified. The next step is a short Google Meet call where we learn about your goals, recommend a course, and agree on a realistic weekly learning rhythm.</p>
-            ${meetingAction}
-            <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#7a8580">We look forward to meeting you.<br />The Skillvera team</p>
+            <p style="margin:0 0 14px;line-height:1.6;color:#4d5955">Your account is verified. Sign in to your dashboard and choose one of the upcoming small-group orientation sessions.</p>
+            <p style="margin:20px 0 0;padding:14px 16px;border-left:3px solid #d8745f;background:#fff6f3;line-height:1.6;color:#4d5955">We will email your dated Google Meet invitation after your place is reserved.</p>
+            <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#7a8580">We look forward to learning with you.<br />The Skillvera team</p>
+          </div>
+        </div>
+      </div>
+    `,
+  });
+}
+
+function formatCalendarDate(date: Date) {
+  return date
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}Z$/, "Z");
+}
+
+function escapeCalendarText(value: string) {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
+}
+
+export function createOrientationCalendarAttachment(
+  slot: OrientationBookingEmailInput["slot"],
+  meetingURL: string,
+): Attachment {
+  const startsAt = new Date(slot.startsAt);
+  const endsAt = new Date(
+    startsAt.getTime() + slot.durationMinutes * 60 * 1000,
+  );
+  const description = escapeCalendarText(
+    `Skillvera live group orientation. Join Google Meet: ${meetingURL}`,
+  );
+
+  return {
+    filename: `skillvera-orientation-${slot.id}.ics`,
+    contentType: "text/calendar; charset=utf-8; method=PUBLISH",
+    content: [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Skillvera//Orientation//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:orientation-${slot.id}@skillvera.io`,
+      `DTSTAMP:${formatCalendarDate(new Date())}`,
+      `DTSTART:${formatCalendarDate(startsAt)}`,
+      `DTEND:${formatCalendarDate(endsAt)}`,
+      "SUMMARY:Skillvera group orientation",
+      `DESCRIPTION:${description}`,
+      `LOCATION:${escapeCalendarText("Google Meet")}`,
+      `URL:${meetingURL}`,
+      "STATUS:CONFIRMED",
+      "END:VEVENT",
+      "END:VCALENDAR",
+      "",
+    ].join("\r\n"),
+  };
+}
+
+export function sendOrientationBookingEmail({
+  name,
+  to,
+  slot,
+}: OrientationBookingEmailInput) {
+  const meetingURL = getOrientationMeetingURL();
+  if (!meetingURL) throw new Error("ORIENTATION_MEETING_URL is not set");
+
+  const safeName = escapeHtml(name || "there");
+  const safeMeetingURL = escapeHtml(meetingURL);
+  const safeFullDate = escapeHtml(slot.fullDate);
+  const safeTime = escapeHtml(slot.time);
+
+  sendInBackground({
+    to,
+    subject: `Your Skillvera orientation - ${slot.fullDate}`,
+    attachments: [createOrientationCalendarAttachment(slot, meetingURL)],
+    text: [
+      `Hi ${name || "there"},`,
+      "",
+      "Your place in the Skillvera group orientation is reserved.",
+      `Date: ${slot.fullDate}`,
+      `Time: ${slot.time}`,
+      `Duration: ${slot.durationMinutes} minutes`,
+      "",
+      `Join Google Meet: ${meetingURL}`,
+      "",
+      "A calendar file is attached for easy saving.",
+      "Skillvera",
+    ].join("\n"),
+    html: `
+      <div style="background:#f6f8f6;padding:32px 16px;font-family:Arial,sans-serif;color:#17211f">
+        <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d9dfdb;border-radius:8px;overflow:hidden">
+          <div style="padding:24px 28px;border-bottom:1px solid #e4e8e5;font-size:18px;font-weight:700;color:#316b52">
+            Skillvera
+          </div>
+          <div style="padding:32px 28px">
+            <p style="margin:0 0 10px;color:#d8745f;font-size:12px;font-weight:700;text-transform:uppercase">Place reserved</p>
+            <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;color:#17211f">Your group orientation is booked</h1>
+            <p style="margin:0 0 18px;line-height:1.6;color:#4d5955">Hi ${safeName},</p>
+            <div style="margin:0 0 22px;padding:16px;border:1px solid #dce5e0;border-radius:6px;background:#f7faf8">
+              <p style="margin:0 0 7px;line-height:1.5;color:#26342f"><strong>${safeFullDate}</strong></p>
+              <p style="margin:0;line-height:1.5;color:#5b6963">${safeTime} · ${slot.durationMinutes} minutes</p>
+            </div>
+            <a href="${safeMeetingURL}" style="display:inline-block;padding:13px 18px;border-radius:6px;background:#316b52;color:#ffffff;text-decoration:none;font-weight:700">Join Google Meet</a>
+            <p style="margin:22px 0 0;font-size:13px;line-height:1.6;color:#7a8580">A calendar file is attached so you can save the session and receive reminders from your calendar.</p>
           </div>
         </div>
       </div>

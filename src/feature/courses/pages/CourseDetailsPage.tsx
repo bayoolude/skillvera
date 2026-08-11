@@ -131,13 +131,13 @@ export function CourseDetailsPage() {
               </dl>
               <Link
                 className="course-enrollment-action"
-                to={session ? "/dashboard" : "/sign-up"}
+                to={session ? "/calendar" : "/sign-up"}
               >
-                <span>{session ? "Open dashboard" : "Start with orientation"}</span>
+                <span>{session ? "Book orientation" : "Start with orientation"}</span>
                 <ArrowRight size={18} />
               </Link>
               <p>
-                Registration starts with a short private orientation. You can
+                Registration starts with a live group orientation. You can
                 ask questions before choosing a course.
               </p>
             </div>

@@ -5,7 +5,7 @@ Express API. It currently supports email/password registration, sign-in,
 email verification, session handling, and sign-out through Better Auth with
 MongoDB persistence and Resend delivery. The public experience includes a
 course catalog and details pages, while verified learners receive an
-orientation invitation before entering the focused dashboard.
+orientation scheduler inside their focused dashboard experience.
 
 ## Tooling
 
@@ -14,7 +14,7 @@ orientation invitation before entering the focused dashboard.
 | Frontend | React 19, React Router 7, Vite 8, TypeScript 6 |
 | API | Express 5, Node.js, CORS, Helmet |
 | Authentication | Better Auth with the MongoDB adapter and Resend verification |
-| Database | MongoDB Node.js driver |
+| Database | MongoDB Node.js driver and Mongoose |
 | Validation and data | Zod |
 | UI | Lucide React icons, CSS |
 | Quality | Oxlint, Vitest, Testing Library, jsdom |
@@ -69,7 +69,7 @@ Express application as middleware, so the frontend and API share one origin.
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Recommended | Comma-separated origins allowed by Better Auth and CORS. |
 | `RESEND_API_KEY` | Yes | Resend API key used to deliver verification emails. A sending-only key is sufficient. |
 | `RESEND_FROM_EMAIL` | Yes | Sender in `Name <email@domain>` format using a Resend-verified domain. |
-| `ORIENTATION_MEETING_URL` | Recommended | Server-side Google Meet room included in the welcome email after verification. When omitted, the email promises a manual follow-up with the meeting details. |
+| `ORIENTATION_MEETING_URL` | Yes for booking emails | Server-side Google Meet room included only after an orientation place is reserved. |
 | `VITE_API_BASE_PATH` | Yes | Frontend API prefix. Keep this as `/api` for the current same-origin setup. |
 | `CORS_ORIGIN` | No | Fallback trusted-origin list when `BETTER_AUTH_TRUSTED_ORIGINS` is absent. |
 
@@ -89,9 +89,11 @@ The verification flow is:
 3. Email/password sign-in is blocked until the address is verified.
 4. Opening the verification link confirms the address, creates the session, and
    returns the user to the dashboard.
-5. After verification, a separate welcome email shares the private Google Meet
-   room using `ORIENTATION_MEETING_URL`. The team confirms the call time
-   separately.
+5. After verification, a separate welcome email directs the learner to choose
+   an orientation group from the dashboard.
+6. A successful reservation stores the learner under the selected MongoDB
+   session and sends the dated Google Meet invitation with an `.ics` calendar
+   attachment.
 
 Resend's `onboarding@resend.dev` sender is useful for initial testing, but it can
 only send to the email address associated with the Resend account. Use a
@@ -115,13 +117,16 @@ api/
   index.ts                  # Single Vercel Function entrypoint
 server/
   config/                   # Origins and runtime configuration
-  database/                 # Shared MongoDB connection
+  database/                 # Shared native MongoDB and Mongoose connections
   routes/
     auth/                   # Better Auth config, controller, and routes
+    email/                  # Resend verification, welcome, and booking emails
     health/                 # Health endpoint
     hello/                  # Example API endpoint
+    orientation/            # Group sessions, booking model, and API routes
 src/
   feature/auth/             # Auth client, pages, and components
+  feature/calendar/         # Orientation calendar and booking client
   shared/                   # Shared hooks and API utilities
 ```
 
@@ -151,6 +156,7 @@ needs access to the original request body.
 | `/sign-in` | Sign in with email and password. |
 | `/verify-email` | Show verification status and resend the email. |
 | `/dashboard` | Display the current session and provide sign-out. |
+| `/calendar` | Select and reserve an authenticated group orientation session. |
 
 ### API
 
@@ -160,6 +166,8 @@ needs access to the original request body.
 | `/api/hello` | Example JSON endpoint. |
 | `/api/me` | Return the current Better Auth session. |
 | `/api/auth/*` | Better Auth endpoints. |
+| `/api/orientation/slots` | Return live orientation capacity for the signed-in learner. |
+| `/api/orientation/bookings` | Atomically reserve one orientation place and queue the invitation. |
 
 ## Vercel Deployment
 
