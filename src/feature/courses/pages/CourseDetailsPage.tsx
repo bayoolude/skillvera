@@ -12,6 +12,7 @@ import { Link, useParams } from "react-router-dom";
 import { authClient } from "../../auth/lib/auth-client";
 import { PublicFooter } from "../../marketing/components/PublicFooter";
 import { PublicHeader } from "../../marketing/components/PublicHeader";
+import { CoursePrice } from "../components/CoursePrice";
 import { getCourseById } from "../data/courses";
 
 export function CourseDetailsPage() {
@@ -108,7 +109,7 @@ export function CourseDetailsPage() {
                   <span>{course.credential}</span>
                 </p>
               )}
-              <strong className="course-price">{course.price}</strong>
+              <CoursePrice price={course.price} />
               <dl>
                 <div>
                   <dt>

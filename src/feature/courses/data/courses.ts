@@ -6,7 +6,10 @@ export interface Course {
   level: "Beginner" | "Intermediate" | "Advanced";
   duration: string;
   schedule: string;
-  price: string;
+  price: {
+    standard: number;
+    discounted: number;
+  };
   image: string;
   cardImage?: string;
   bannerImage: string;
@@ -27,7 +30,10 @@ export const courses: Course[] = [
     level: "Beginner",
     duration: "6 weeks",
     schedule: "Tuesdays and Thursdays, 7:30 PM WAT",
-    price: "NGN 200,000",
+    price: {
+      standard: 300_000,
+      discounted: 200_000,
+    },
     image: "/images/courses/web-development.png",
     bannerImage: "/images/marketing/student-learning.jpg",
     summary:
@@ -55,7 +61,10 @@ export const courses: Course[] = [
     level: "Intermediate",
     duration: "14 weeks",
     schedule: "Tuesdays and Thursdays, 7:30 PM WAT",
-    price: "NGN 450,000",
+    price: {
+      standard: 600_000,
+      discounted: 450_000,
+    },
     image: "/images/courses/ai-development.png",
     bannerImage: "/images/marketing/community-learning.jpg",
     summary:
@@ -83,7 +92,10 @@ export const courses: Course[] = [
     level: "Beginner",
     duration: "6 weeks",
     schedule: "Saturdays and Sundays, 7:30 PM WAT",
-    price: "NGN 250,000",
+    price: {
+      standard: 350_000,
+      discounted: 250_000,
+    },
     image: "/images/courses/backend-development.png",
     bannerImage: "/images/marketing/tutor-guidance.jpg",
     summary:
@@ -111,7 +123,10 @@ export const courses: Course[] = [
     level: "Intermediate",
     duration: "24 weeks",
     schedule: "Mondays and Wednesdays, 7:00 PM WAT",
-    price: "NGN 550,000",
+    price: {
+      standard: 850_000,
+      discounted: 550_000,
+    },
     image: "/images/courses/fullstack-development.png",
     bannerImage: "/images/marketing/community-learning.jpg",
     summary:
@@ -139,7 +154,10 @@ export const courses: Course[] = [
     level: "Beginner",
     duration: "10 weeks",
     schedule: "Fridays and Sundays, 7:30 PM WAT",
-    price: "NGN 300,000",
+    price: {
+      standard: 450_000,
+      discounted: 300_000,
+    },
     image: "/images/courses/cloud-technology.png",
     cardImage: "/images/courses/devops-learning.png",
     bannerImage: "/images/marketing/tutor-guidance.jpg",
@@ -169,7 +187,10 @@ export const courses: Course[] = [
     level: "Intermediate",
     duration: "8 weeks",
     schedule: "Fridays and Sundays, 7:30 PM WAT",
-    price: "NGN 400,000",
+    price: {
+      standard: 550_000,
+      discounted: 400_000,
+    },
     image: "/images/courses/backend-development.png",
     bannerImage: "/images/marketing/student-learning.jpg",
     summary:
@@ -198,7 +219,10 @@ export const courses: Course[] = [
     level: "Advanced",
     duration: "10 weeks",
     schedule: "Fridays and Sundays, 7:30 PM WAT",
-    price: "NGN 550,000",
+    price: {
+      standard: 750_000,
+      discounted: 550_000,
+    },
     image: "/images/courses/cloud-technology.png",
     cardImage: "/images/courses/platform-observability.png",
     bannerImage: "/images/marketing/community-learning.jpg",
@@ -229,7 +253,10 @@ export const courses: Course[] = [
     level: "Advanced",
     duration: "10 weeks",
     schedule: "Fridays and Sundays, 7:30 PM WAT",
-    price: "NGN 500,000",
+    price: {
+      standard: 650_000,
+      discounted: 500_000,
+    },
     image: "/images/courses/ai-development.png",
     bannerImage: "/images/marketing/community-learning.jpg",
     summary:

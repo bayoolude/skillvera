@@ -12,6 +12,13 @@ describe("course catalog", () => {
     expect(getCourseById("missing-course")).toBeUndefined();
   });
 
+  it("uses credible standard prices and a lower discounted price", () => {
+    for (const course of courses) {
+      expect(course.price.standard).toBeGreaterThanOrEqual(300_000);
+      expect(course.price.discounted).toBeLessThan(course.price.standard);
+    }
+  });
+
   it("includes the complete DevOps and cloud-native pathway", () => {
     const devopsText = courses
       .filter((course) => course.track === "DevOps & Cloud Native")
