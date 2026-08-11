@@ -1,5 +1,6 @@
 import { waitUntil } from "@vercel/functions";
 import { Resend, type Attachment } from "resend";
+import { calendarScheduleManager } from "../../services/scheduler/index.js";
 
 interface EmailMessage {
   attachments?: Attachment[];
@@ -177,59 +178,6 @@ export function sendWelcomeEmail({ name, to }: WelcomeEmailInput) {
   });
 }
 
-function formatCalendarDate(date: Date) {
-  return date
-    .toISOString()
-    .replace(/[-:]/g, "")
-    .replace(/\.\d{3}Z$/, "Z");
-}
-
-function escapeCalendarText(value: string) {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/\n/g, "\\n")
-    .replace(/,/g, "\\,")
-    .replace(/;/g, "\\;");
-}
-
-export function createOrientationCalendarAttachment(
-  slot: OrientationBookingEmailInput["slot"],
-  meetingURL: string,
-): Attachment {
-  const startsAt = new Date(slot.startsAt);
-  const endsAt = new Date(
-    startsAt.getTime() + slot.durationMinutes * 60 * 1000,
-  );
-  const description = escapeCalendarText(
-    `Skillvera live group orientation. Join Google Meet: ${meetingURL}`,
-  );
-
-  return {
-    filename: `skillvera-orientation-${slot.id}.ics`,
-    contentType: "text/calendar; charset=utf-8; method=PUBLISH",
-    content: [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Skillvera//Orientation//EN",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `UID:orientation-${slot.id}@skillvera.io`,
-      `DTSTAMP:${formatCalendarDate(new Date())}`,
-      `DTSTART:${formatCalendarDate(startsAt)}`,
-      `DTEND:${formatCalendarDate(endsAt)}`,
-      "SUMMARY:Skillvera group orientation",
-      `DESCRIPTION:${description}`,
-      `LOCATION:${escapeCalendarText("Google Meet")}`,
-      `URL:${meetingURL}`,
-      "STATUS:CONFIRMED",
-      "END:VEVENT",
-      "END:VCALENDAR",
-      "",
-    ].join("\r\n"),
-  };
-}
-
 export function sendOrientationBookingEmail({
   name,
   to,
@@ -242,11 +190,31 @@ export function sendOrientationBookingEmail({
   const safeMeetingURL = escapeHtml(meetingURL);
   const safeFullDate = escapeHtml(slot.fullDate);
   const safeTime = escapeHtml(slot.time);
+  const startsAt = new Date(slot.startsAt);
+  const endsAt = new Date(
+    startsAt.getTime() + slot.durationMinutes * 60 * 1000,
+  );
 
   sendInBackground({
     to,
     subject: `Your Skillvera orientation - ${slot.fullDate}`,
-    attachments: [createOrientationCalendarAttachment(slot, meetingURL)],
+    attachments: [
+      calendarScheduleManager.createAttachment({
+        filename: `skillvera-orientation-${slot.id}.ics`,
+        name: "Skillvera orientation",
+        entries: [
+          {
+            id: `orientation-${slot.id}`,
+            title: "Skillvera group orientation",
+            startsAt,
+            endsAt,
+            description: `Skillvera live group orientation. Join Google Meet: ${meetingURL}`,
+            location: "Google Meet",
+            url: meetingURL,
+          },
+        ],
+      }),
+    ],
     text: [
       `Hi ${name || "there"},`,
       "",
