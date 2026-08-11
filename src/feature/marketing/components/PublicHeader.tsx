@@ -39,7 +39,7 @@ export function PublicHeader() {
               </Link>
               <Link className="header-cta" to="/calendar">
                 <CalendarCheck2 size={17} />
-                <span>Book orientation</span>
+                <span>Orientation</span>
               </Link>
             </>
           ) : (
@@ -85,7 +85,7 @@ export function PublicHeader() {
                 Dashboard
               </Link>
               <Link className="header-cta" to="/calendar" onClick={closeMenu}>
-                Book orientation
+                Orientation
               </Link>
             </div>
           ) : (

@@ -6,10 +6,11 @@ import {
   Mail,
   ShieldCheck,
   UserRound,
-  Video,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { DashboardOrientationPanel } from "../../calendar/components/DashboardOrientationPanel";
+import type { OrientationSlot } from "../../calendar/orientation-api";
 import { courses } from "../../courses/data/courses";
 import { SessionLoader } from "../components/SessionLoader";
 import { authClient } from "../lib/auth-client";
@@ -19,6 +20,38 @@ export function DashboardPage() {
   const { data: session, isPending } = authClient.useSession();
   const [error, setError] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [orientationBooking, setOrientationBooking] =
+    useState<OrientationSlot | null>(null);
+  const [isOrientationLoading, setIsOrientationLoading] = useState(true);
+  const [hasOrientationError, setHasOrientationError] = useState(false);
+  const userId = session?.user.id;
+
+  useEffect(() => {
+    if (!userId) return;
+
+    let isCurrent = true;
+    setIsOrientationLoading(true);
+    setHasOrientationError(false);
+
+    void import("../../calendar/orientation-api")
+      .then(({ fetchOrientationSlots }) => fetchOrientationSlots())
+      .then(({ slots }) => {
+        if (!isCurrent) return;
+        setOrientationBooking(
+          slots.find((slot) => slot.isBookedByCurrentUser) ?? null,
+        );
+      })
+      .catch(() => {
+        if (isCurrent) setHasOrientationError(true);
+      })
+      .finally(() => {
+        if (isCurrent) setIsOrientationLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [userId]);
 
   if (isPending) return <SessionLoader />;
   if (!session) return <Navigate to="/sign-in" replace />;
@@ -88,35 +121,12 @@ export function DashboardPage() {
           </div>
         )}
 
-        <section className="dashboard-orientation">
-          <div className="dashboard-orientation-copy">
-            <span className="dashboard-light-label">Your next step</span>
-            <h2>Join a live group orientation.</h2>
-            <p>
-              Choose a September session, meet the Skillvera team, and learn
-              alongside a small group. We&apos;ll send the invitation to{" "}
-              <strong>{session.user.email}</strong> as soon as you reserve a
-              place.
-            </p>
-            <div className="orientation-status-row">
-              <span>
-                <Mail size={17} /> Google Meet link by email
-              </span>
-              <span>
-                <Video size={17} /> 60-minute group session
-              </span>
-            </div>
-            <Link className="dashboard-orientation-action" to="/calendar">
-              <CalendarCheck2 size={18} />
-              <span>Choose an orientation time</span>
-              <ArrowRight size={17} />
-            </Link>
-          </div>
-          <img
-            src="/images/marketing/tutor-guidance.jpg"
-            alt="A tutor guiding a learner through a plan"
-          />
-        </section>
+        <DashboardOrientationPanel
+          booking={orientationBooking}
+          email={session.user.email}
+          hasError={hasOrientationError}
+          isLoading={isOrientationLoading}
+        />
 
         <div className="dashboard-content-grid">
           <section className="dashboard-courses" aria-labelledby="courses-heading">
@@ -193,7 +203,15 @@ export function DashboardPage() {
                 <dt>
                   <CalendarCheck2 size={17} /> Orientation
                 </dt>
-                <dd>Invitation sent by email</dd>
+                <dd>
+                  {isOrientationLoading
+                    ? "Checking booking"
+                    : orientationBooking
+                      ? `${orientationBooking.fullDate}, ${orientationBooking.time}`
+                      : hasOrientationError
+                        ? "Status unavailable"
+                        : "Not booked yet"}
+                </dd>
               </div>
             </dl>
           </aside>

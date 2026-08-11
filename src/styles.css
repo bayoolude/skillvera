@@ -1664,6 +1664,45 @@ a:focus-visible {
   color: #f2a18f;
 }
 
+.dashboard-orientation-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.dashboard-booking-summary {
+  display: grid;
+  gap: 7px;
+  margin-top: 24px;
+  padding-left: 16px;
+  border-left: 3px solid #f2a18f;
+}
+
+.dashboard-booking-summary > span {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.7rem;
+  font-weight: 740;
+  text-transform: uppercase;
+}
+
+.dashboard-booking-summary time {
+  display: grid;
+  gap: 5px;
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 760;
+  line-height: 1.3;
+}
+
+.dashboard-booking-summary time strong {
+  color: #f3afa0;
+  font-size: 0.84rem;
+}
+
 .dashboard-orientation-action {
   width: fit-content;
   min-height: 46px;

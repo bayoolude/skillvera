@@ -25,7 +25,7 @@ export function PublicFooter() {
             (session ? (
               <>
                 <Link to="/dashboard">Dashboard</Link>
-                <Link to="/calendar">Book orientation</Link>
+                <Link to="/calendar">Orientation</Link>
               </>
             ) : (
               <>

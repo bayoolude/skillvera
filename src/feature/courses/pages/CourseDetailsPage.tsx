@@ -133,7 +133,7 @@ export function CourseDetailsPage() {
                 className="course-enrollment-action"
                 to={session ? "/calendar" : "/sign-up"}
               >
-                <span>{session ? "Book orientation" : "Start with orientation"}</span>
+                <span>{session ? "View orientation" : "Start with orientation"}</span>
                 <ArrowRight size={18} />
               </Link>
               <p>
